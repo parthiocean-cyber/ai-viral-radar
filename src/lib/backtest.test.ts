@@ -1,0 +1,3 @@
+import{test}from"node:test";import assert from"node:assert/strict";import{runBacktest}from"./backtest";
+test("top ranked stories outperform baseline in fixture",()=>{const r=runBacktest([{predictedScore:9,actualEngagement:100},{predictedScore:8,actualEngagement:80},{predictedScore:2,actualEngagement:20},{predictedScore:1,actualEngagement:10}],.5);assert.equal(r.sampleSize,4);assert.equal(r.topAverage,90);assert.equal(r.baselineAverage,52.5);assert.equal(r.lift,71.4)});
+test("empty input is safe",()=>assert.equal(runBacktest([]).sampleSize,0));
